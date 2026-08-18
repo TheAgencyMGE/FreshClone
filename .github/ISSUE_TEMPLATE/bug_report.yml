@@ -1,0 +1,43 @@
+name: Bug report
+description: Something FreshClone detected incorrectly or failed to detect.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Do not paste secrets or .env values.
+    validations:
+      required: true
+  - type: input
+    id: vscode
+    attributes:
+      label: VS Code version
+    validations:
+      required: true
+  - type: input
+    id: freshclone
+    attributes:
+      label: FreshClone version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows, macOS, Linux, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: project
+    attributes:
+      label: Project markers
+      description: Example: package.json + pnpm-lock.yaml + .env.example. Do not include secret values.
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true

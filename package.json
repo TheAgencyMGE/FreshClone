@@ -1,0 +1,242 @@
+{
+  "name": "freshclone",
+  "displayName": "FreshClone \u2014 Project Setup Doctor",
+  "description": "Diagnose why a cloned project won't run: missing dependencies, env vars, runtimes, package managers, ports, Docker, submodules, and more.",
+  "version": "1.0.0",
+  "publisher": "ryanpanda",
+  "license": "MIT",
+  "pricing": "Free",
+  "author": "Ryan Panda",
+  "homepage": "https://github.com/TheAgencyMGE/FreshClone#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TheAgencyMGE/FreshClone.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TheAgencyMGE/FreshClone/issues"
+  },
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#0B0F14",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Testing",
+    "Other"
+  ],
+  "keywords": [
+    "vscode",
+    "project setup",
+    "repo setup",
+    "repository setup",
+    "clone",
+    "cloned repo",
+    "fresh clone",
+    "project doctor",
+    "workspace health",
+    "dependency checker",
+    "dependencies",
+    "missing dependencies",
+    "environment variables",
+    "env",
+    "dotenv",
+    "node",
+    "nodejs",
+    "python",
+    "docker",
+    "docker compose",
+    "npm",
+    "pnpm",
+    "yarn",
+    "bun",
+    "port conflict",
+    "dev environment",
+    "developer onboarding",
+    "developer tools",
+    "runtime checker",
+    "project troubleshooting"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "FreshClone can inspect project files in Restricted Mode, but runtime, port, and terminal-based checks/fixes require a trusted workspace."
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "FreshClone checks local or remote filesystem paths and local runtime commands, so virtual workspaces are not supported."
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "freshclone.scan",
+        "title": "FreshClone: Scan Project",
+        "category": "FreshClone",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "freshclone.openReport",
+        "title": "FreshClone: Open Full Report",
+        "category": "FreshClone",
+        "icon": "$(report)"
+      },
+      {
+        "command": "freshclone.copyReport",
+        "title": "FreshClone: Copy Report as Markdown",
+        "category": "FreshClone"
+      },
+      {
+        "command": "freshclone.runProject",
+        "title": "FreshClone: Run Suggested Start Command",
+        "category": "FreshClone",
+        "icon": "$(play)"
+      },
+      {
+        "command": "freshclone.refresh",
+        "title": "FreshClone: Refresh",
+        "category": "FreshClone",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "freshclone.applyFix",
+        "title": "FreshClone: Apply Fix",
+        "category": "FreshClone"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "freshclone",
+          "title": "FreshClone",
+          "icon": "assets/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "freshclone": [
+        {
+          "id": "freshclone.overview",
+          "name": "Project Readiness"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "freshclone.overview",
+        "contents": "Open a project folder, then run a setup scan.\n[Scan Project](command:freshclone.scan)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "freshclone.refresh",
+          "when": "view == freshclone.overview",
+          "group": "navigation@1"
+        },
+        {
+          "command": "freshclone.openReport",
+          "when": "view == freshclone.overview",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "freshclone.scan"
+        },
+        {
+          "command": "freshclone.openReport"
+        },
+        {
+          "command": "freshclone.copyReport"
+        },
+        {
+          "command": "freshclone.runProject"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "FreshClone",
+      "properties": {
+        "freshclone.scanOnOpen": {
+          "type": "boolean",
+          "default": true,
+          "description": "Scan the active workspace shortly after it opens."
+        },
+        "freshclone.checkPorts": {
+          "type": "boolean",
+          "default": true,
+          "description": "Check likely development ports for collisions in trusted workspaces."
+        },
+        "freshclone.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the latest FreshClone readiness score in the status bar."
+        },
+        "freshclone.envExampleFiles": {
+          "type": "array",
+          "default": [
+            ".env.example",
+            ".env.sample",
+            ".env.template",
+            ".env.local.example"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Files FreshClone treats as environment-variable templates."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "freshclone.getStarted",
+        "title": "Get a cloned repo running",
+        "description": "Three steps from unknown project to a clean startup path.",
+        "steps": [
+          {
+            "id": "freshclone.scanStep",
+            "title": "Scan the workspace",
+            "description": "Run a local setup scan to find blockers and warnings.",
+            "completionEvents": [
+              "onCommand:freshclone.scan"
+            ]
+          },
+          {
+            "id": "freshclone.reportStep",
+            "title": "Review the blockers",
+            "description": "Open the full report and work from blockers down.",
+            "completionEvents": [
+              "onCommand:freshclone.openReport"
+            ]
+          },
+          {
+            "id": "freshclone.runStep",
+            "title": "Run the project",
+            "description": "Use the detected start command once the setup blockers are clear.",
+            "completionEvents": [
+              "onCommand:freshclone.runProject"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "npx @vscode/vsce@3.9.2 package --no-dependencies",
+    "publish": "npx @vscode/vsce@3.9.2 publish --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "3.9.2"
+  },
+  "extensionKind": [
+    "workspace"
+  ]
+}

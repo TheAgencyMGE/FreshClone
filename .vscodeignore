@@ -1,0 +1,7 @@
+.vscode/**
+.github/**
+test/**
+assets/social-preview.png
+*.vsix
+*.zip
+node_modules/**

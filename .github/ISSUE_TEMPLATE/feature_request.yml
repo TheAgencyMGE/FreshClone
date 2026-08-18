@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest a new setup check, ecosystem, or workflow improvement.
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: usecase
+    attributes:
+      label: What setup problem should FreshClone catch?
+      description: Give a concrete fresh-clone failure case if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: signal
+    attributes:
+      label: How can FreshClone detect it locally?
+      description: Files, commands, lockfiles, config markers, or other reliable signals.
